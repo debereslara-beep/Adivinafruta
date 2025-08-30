@@ -1,0 +1,178 @@
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #fff8dc 0%, #c3cfe2 100%);
+    margin: 0;
+    padding: 20px;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+h1 {
+    color: #333;
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+.puntos {
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+    color: #444;
+}
+
+.tablero {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin: 20px auto;
+    max-width: 250px;
+    position: relative;
+    right: auto;
+}
+
+.carta {
+    width: 100px;
+    height: 150px;
+    perspective: 1000px;
+    cursor: pointer;
+    margin: 0 auto;
+}
+
+.carta-inner {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.6s;
+}
+
+.carta.descartada .carta-inner {
+    transform: rotateY(180deg);
+}
+
+.carta-front, .carta-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    box-sizing: border-box;
+}
+
+.carta-front {
+    background: white;
+    border: 2px solid #ddd;
+}
+
+.carta-back {
+    background: #f8f8f8;
+    transform: rotateY(180deg);
+    color: #777;
+    font-size: 0.9rem;
+}
+
+.carta img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 50%;
+    margin-bottom: 10px;
+    border: 3px solid #eee;
+}
+
+.carta p {
+    margin: 0;
+    font-weight: bold;
+    color: #333;
+}
+
+.preguntas {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+button {
+    background: #4a6fa5;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: all 0.3s;
+}
+
+button:hover {
+    background: #3a5a8c;
+    transform: translateY(-2px);
+}
+
+.adivinar-btn {
+    background: #e74c3c;
+}
+
+.adivinar-btn:hover {
+    background: #c0392b;
+}
+
+.preguntas-container {
+    background: rgba(255, 255, 255, 0.8);
+    padding: 15px;
+    position: absolute;
+    left: auto;
+    border-radius: 10px;
+    margin: 20px auto;
+    max-width: 600px;
+}
+
+.pregunta-item {
+    margin: 10px 0;
+    display: flex;
+    align-items: center;
+}
+
+.pregunta-item button {
+    flex-grow: 1;
+    text-align: left;
+    padding: 8px 15px;
+    background: #4a6fa5;
+}
+
+.pregunta-item button.pregunta-usada {
+    background: #cccccc;
+    cursor: not-allowed;
+}
+
+.respuesta {
+    margin-left: 10px;
+    color: green;
+    font-weight: bold;
+}
+
+#mensaje {
+    font-size: 1.2rem;
+    margin: 15px 0;
+    min-height: 30px;
+    color: #333;
+}
+
+@media (min-width: 768px) {
+            .tablero {
+                position: absolute;
+                right: 20px;
+                top: 150px;
+                max-width: none;
+            }
